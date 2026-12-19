@@ -1,7 +1,7 @@
 {
   "name": "tuberculosis",
   "title": "Tuberculosis Cases and Deaths by Country since 2000 (WHO)",
-  "description": "Tuberculosis deaths have fallen by three-fifths since 2000, from 2.9 million to 1.2 million a year, but new cases have barely fallen: about 10.6 million people fell ill with TB in 2024, against 11.6 million in 2000. WHO estimates of TB cases, deaths, HIV co-infection and treatment coverage for 217 countries and territories since 2000, with uncertainty bounds, plus global totals. Updated annually.",
+  "description": "Tuberculosis deaths have fallen by three-fifths since 2000, from 2.9 million to 1.2 million a year, but new cases have barely fallen: about 10.6 million people fell ill with TB in 2024, against 11.6 million in 2000. WHO estimates of TB cases, deaths, HIV co-infection and treatment coverage for 216 countries and territories since 2000, with uncertainty bounds, plus global totals. Frozen snapshot of WHO's 2025 release.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -11,20 +11,22 @@
   ],
   "sources": [
     {
-      "title": "World Health Organization, Global Tuberculosis Programme, TB burden estimates (CSV)",
+      "title": "World Health Organization, Global Tuberculosis Programme, TB burden estimates, 2025 Global TB Report release (data to 2024), CSV downloaded 19 December 2026",
       "path": "https://extranet.who.int/tme/generateCSV.asp?ds=estimates"
     },
     {
       "title": "WHO TB data page and data dictionary",
       "path": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/data"
+    },
+    {
+      "title": "WHO, Global tuberculosis report 2026 data (no estimates for India; not used)",
+      "path": "https://github.com/GTB-TME/gtbreport2026"
     }
   ],
   "upkeep": {
-    "mode": "living",
-    "refresh": "annual",
-    "workflow": ".github/workflows/update.yml"
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
   },
-  "status": "monitored",
   "resources": [
     {
       "name": "tb-by-country",
@@ -160,7 +162,7 @@
           {
             "name": "population",
             "type": "integer",
-            "description": "Population of the countries and territories covered."
+            "description": "Population of the countries and territories with estimates (North Korea, which has none, is left out)."
           },
           {
             "name": "new_cases",
@@ -175,12 +177,12 @@
           {
             "name": "deaths_hiv_negative",
             "type": "integer",
-            "description": "Sum of TB deaths among HIV-negative people."
+            "description": "Sum of TB deaths among HIV-negative people. Partial: WHO gives the HIV split for most but not all countries, so the two do not add up to deaths."
           },
           {
             "name": "deaths_hiv_positive",
             "type": "integer",
-            "description": "Sum of TB deaths among HIV-positive people."
+            "description": "Sum of TB deaths among HIV-positive people. Partial: WHO gives the HIV split for most but not all countries, so the two do not add up to deaths."
           },
           {
             "name": "incidence_per_100k",

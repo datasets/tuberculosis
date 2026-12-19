@@ -1,21 +1,20 @@
 """Build WHO estimates of tuberculosis cases and deaths by country, and global totals, since 2000.
 
-Source: WHO Global Tuberculosis Programme, TB burden estimates CSV
-https://extranet.who.int/tme/generateCSV.asp?ds=estimates (data dictionary: ...?ds=dictionary)
+Source: WHO Global Tuberculosis Programme, TB burden estimates from the 2025 Global TB Report release (data to 2024),
+downloaded on 19 December 2026 from https://extranet.who.int/tme/generateCSV.asp?ds=estimates and kept in
+archive/TB_burden_estimates_2025-release.csv (data dictionary alongside). WHO's 2026 release
+(github.com/GTB-TME/gtbreport2026, data to 2025) publishes no estimates for India, a quarter of all cases, so it is
+not used.
 
 Writes data/tb-by-country.csv (selected columns, renamed) and data/tb-global.csv (sums of the country best
-estimates; WHO's own global uncertainty bounds are not reproduced). Standard library only.
+estimates, for countries with estimates; WHO's own global uncertainty bounds are not reproduced). Standard library only.
 Run: python3 scripts/build.py
 """
 import csv
-import io
-import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-URL = "https://extranet.who.int/tme/generateCSV.asp?ds=estimates"
-UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"
 COLS = {  # output column: WHO variable
     "population": "e_pop_num",
     "incidence_per_100k": "e_inc_100k", "incidence_per_100k_low": "e_inc_100k_lo", "incidence_per_100k_high": "e_inc_100k_hi",
@@ -30,15 +29,16 @@ REGIONS = {"AFR": "Africa", "AMR": "Americas", "EMR": "Eastern Mediterranean", "
 
 
 def main():
-    req = urllib.request.Request(URL, headers={"User-Agent": UA})
-    text = urllib.request.urlopen(req, timeout=120).read().decode("utf-8-sig")
-    rows = list(csv.DictReader(io.StringIO(text)))
+    with open(ROOT / "archive" / "TB_burden_estimates_2025-release.csv", newline="", encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
     missing = [v for v in COLS.values() if v not in rows[0]]
     assert not missing and len(rows) > 5000, (missing, len(rows))
     out, glob = [], defaultdict(lambda: defaultdict(float))
     for r in rows:
         y = int(r["year"])
         out.append([r["country"], r["iso3"], REGIONS[r["g_whoregion"]], y, *(r[v] for v in COLS.values())])
+        if not r[COLS["new_cases"]]:  # no estimates (North Korea): leave out of the totals and their denominators
+            continue
         for c in ("population", "new_cases", "deaths", "deaths_hiv_negative", "deaths_hiv_positive"):
             if r[COLS[c]]:
                 glob[y][c] += float(r[COLS[c]])
