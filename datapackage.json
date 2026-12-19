@@ -1,0 +1,298 @@
+{
+  "name": "tuberculosis",
+  "title": "Tuberculosis Cases and Deaths by Country since 2000 (WHO)",
+  "description": "Tuberculosis deaths have fallen by three-fifths since 2000, from 2.9 million to 1.2 million a year, but new cases have barely fallen: about 10.6 million people fell ill with TB in 2024, against 11.6 million in 2000. WHO estimates of TB cases, deaths, HIV co-infection and treatment coverage for 217 countries and territories since 2000, with uncertainty bounds, plus global totals. Updated annually.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Package licence chosen by the publisher; WHO's terms govern the data: the WHO TB data page states \"Data are provided in accordance with WHO's data policy and their use are subject to WHO's terms and conditions\", and WHO publishes its own publications under CC BY-NC-SA 3.0 IGO (https://www.who.int/about/policies/publishing/copyright). Credit: World Health Organization, Global Tuberculosis Programme, TB burden estimates.",
+      "path": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/data"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Health Organization, Global Tuberculosis Programme, TB burden estimates (CSV)",
+      "path": "https://extranet.who.int/tme/generateCSV.asp?ds=estimates"
+    },
+    {
+      "title": "WHO TB data page and data dictionary",
+      "path": "https://www.who.int/teams/global-programme-on-tuberculosis-and-lung-health/data"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "tb-by-country",
+      "path": "data/tb-by-country.csv",
+      "title": "WHO tuberculosis estimates by country and year, 2000-2024",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, as named by WHO."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code."
+          },
+          {
+            "name": "who_region",
+            "type": "string",
+            "description": "WHO region."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "population",
+            "type": "number",
+            "description": "Estimated total population. (WHO variable e_pop_num.)"
+          },
+          {
+            "name": "incidence_per_100k",
+            "type": "number",
+            "description": "Estimated new and relapse TB cases (all forms) per 100,000 people. (WHO variable e_inc_100k.)"
+          },
+          {
+            "name": "incidence_per_100k_low",
+            "type": "number",
+            "description": "Low bound of the uncertainty interval. (WHO variable e_inc_100k_lo.)"
+          },
+          {
+            "name": "incidence_per_100k_high",
+            "type": "number",
+            "description": "High bound of the uncertainty interval. (WHO variable e_inc_100k_hi.)"
+          },
+          {
+            "name": "new_cases",
+            "type": "number",
+            "description": "Estimated number of new and relapse TB cases (all forms). (WHO variable e_inc_num.)"
+          },
+          {
+            "name": "new_cases_low",
+            "type": "number",
+            "description": "Low bound. (WHO variable e_inc_num_lo.)"
+          },
+          {
+            "name": "new_cases_high",
+            "type": "number",
+            "description": "High bound. (WHO variable e_inc_num_hi.)"
+          },
+          {
+            "name": "hiv_positive_pct",
+            "type": "number",
+            "description": "Estimated share of new TB cases who are HIV-positive, per cent. (WHO variable e_tbhiv_prct.)"
+          },
+          {
+            "name": "deaths",
+            "type": "number",
+            "description": "Estimated deaths from TB, all forms, including in people with HIV. (WHO variable e_mort_num.)"
+          },
+          {
+            "name": "deaths_low",
+            "type": "number",
+            "description": "Low bound. (WHO variable e_mort_num_lo.)"
+          },
+          {
+            "name": "deaths_high",
+            "type": "number",
+            "description": "High bound. (WHO variable e_mort_num_hi.)"
+          },
+          {
+            "name": "deaths_hiv_negative",
+            "type": "number",
+            "description": "Estimated TB deaths among HIV-negative people. (WHO variable e_mort_exc_tbhiv_num.)"
+          },
+          {
+            "name": "deaths_hiv_positive",
+            "type": "number",
+            "description": "Estimated TB deaths among HIV-positive people (WHO classifies these as HIV deaths in cause-of-death statistics). (WHO variable e_mort_tbhiv_num.)"
+          },
+          {
+            "name": "mortality_per_100k",
+            "type": "number",
+            "description": "Estimated TB deaths (all forms) per 100,000 people. (WHO variable e_mort_100k.)"
+          },
+          {
+            "name": "case_fatality_pct",
+            "type": "number",
+            "description": "Estimated case fatality ratio, per cent of cases who die. (WHO variable cfr_pct.)"
+          },
+          {
+            "name": "treatment_coverage_pct",
+            "type": "number",
+            "description": "Treatment coverage (case detection rate): notified cases as a per cent of estimated new cases. (WHO variable c_cdr.)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tb-global",
+      "path": "data/tb-global.csv",
+      "title": "Global tuberculosis cases and deaths, sums of WHO country estimates, 2000-2024",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Population of the countries and territories covered."
+          },
+          {
+            "name": "new_cases",
+            "type": "integer",
+            "description": "Sum of country estimates of new and relapse TB cases."
+          },
+          {
+            "name": "deaths",
+            "type": "integer",
+            "description": "Sum of country estimates of TB deaths, all forms."
+          },
+          {
+            "name": "deaths_hiv_negative",
+            "type": "integer",
+            "description": "Sum of TB deaths among HIV-negative people."
+          },
+          {
+            "name": "deaths_hiv_positive",
+            "type": "integer",
+            "description": "Sum of TB deaths among HIV-positive people."
+          },
+          {
+            "name": "incidence_per_100k",
+            "type": "number",
+            "description": "New cases per 100,000 people."
+          },
+          {
+            "name": "mortality_per_100k",
+            "type": "number",
+            "description": "Deaths per 100,000 people."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "global",
+      "title": "TB deaths have fallen by three-fifths since 2000; new cases by less than a tenth",
+      "description": "Estimated new tuberculosis cases and TB deaths worldwide each year, millions, 2000-2024 (sums of WHO country estimates).",
+      "resources": [
+        "tb-global"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "fold": [
+              "new_cases",
+              "deaths"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v)/1000000",
+            "as": "m"
+          },
+          {
+            "calculate": "datum.k == 'new_cases' ? 'New cases' : 'Deaths'",
+            "as": "Series"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                2000,
+                2024
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "m",
+            "type": "quantitative",
+            "axis": {
+              "title": "Millions of people"
+            }
+          },
+          "color": {
+            "field": "Series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "New cases",
+                "Deaths"
+              ],
+              "range": [
+                "#111827",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Series"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "m",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Millions"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
